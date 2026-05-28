@@ -17,23 +17,24 @@ const ContactSection = () => {
     <SectionWrapper id="contact" className="min-h-screen max-w-7xl mx-auto ">
       <SectionHeader id='contact' className="relative mb-14" title={
         <>
-          LET&apos;S WORK <br />
-          TOGETHER
+          VAMOS TRABALHAR <br />
+          JUNTOS
         </>} />
       <div className="grid grid-cols-1 md:grid-cols-2 z-[9999] mx-4">
         <Card className="min-w-7xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
           <CardHeader>
-            <CardTitle className="text-4xl">Contact Form</CardTitle>
+            <CardTitle className="text-4xl">Formulário de Contato</CardTitle>
             <CardDescription>
-              Please contact me directly at{" "}
+              Sinta-se à vontade para me contatar em{" "}
               <a
                 target="_blank"
                 href={`mailto:${config.email}`}
+              rel="noopener noreferrer"
                 className="text-gray-200 cursor-can-hover rounded-lg"
               >
                 {config.email.replace(/@/g, "(at)")}
               </a>{" "}
-              or drop your info here.
+              ou deixe sua mensagem abaixo.
             </CardDescription>
           </CardHeader>
           <CardContent>

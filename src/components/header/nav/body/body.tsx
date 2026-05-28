@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
-import { Link as LinkType } from "@/types";
+import { NavLink } from "@/components/header/config";
 import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,7 +14,7 @@ interface SelectedLink {
 }
 
 interface BodyProps {
-  links: LinkType[];
+  links: NavLink[];
   selectedLink: SelectedLink;
   setSelectedLink: (selectedLink: SelectedLink) => void;
   setIsActive: (isActive: boolean) => void;
@@ -66,15 +66,15 @@ export default function Body({
             href={href}
             target={target}
             className="cursor-can-hover rounded-lg"
+            onClick={() => setIsActive(false)}
+            onMouseEnter={() => setSelectedLink({ isActive: true, index })}
+            onMouseLeave={() => setSelectedLink({ isActive: false, index })}
           >
             <motion.p
               className={cn(
                 "rounded-lg",
                 currentHref !== href ? "text-muted-foreground" : "underline"
               )}
-              onClick={() => setIsActive(false)}
-              onMouseOver={() => setSelectedLink({ isActive: true, index })}
-              onMouseLeave={() => setSelectedLink({ isActive: false, index })}
               variants={blur}
               animate={
                 selectedLink.isActive && selectedLink.index !== index

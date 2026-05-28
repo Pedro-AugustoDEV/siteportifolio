@@ -20,7 +20,7 @@ import SectionWrapper from "../ui/section-wrapper";
 const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:h-[130vh]">
-      <SectionHeader id="projects" title="Projects" />
+      <SectionHeader id="projects" title="Projetos" />
       <div className="grid grid-cols-1 md:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
@@ -45,6 +45,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
               alt={project.title}
               width={300}
               height={300}
+              placeholder="empty"
+              priority
+              unoptimized
             />
             <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-background via-background/85 to-transparent pointer-events-none">
               <div className="flex flex-col h-full items-start justify-end p-6">
@@ -74,17 +77,24 @@ const ProjectCard = ({ project }: { project: Project }) => {
                   <Link
                     href={project.github}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
                   >
-                    Source
+                    Código Fonte
                   </Link>
                 )}
-                <Link href={project.live} target="_blank">
-                  <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
-                    Visit
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </button>
-                </Link>
+                {/* O BOTÃO VOLTOU, MAS ESTÁ COM 'hidden' PARA FICAR INVISÍVEL */}
+                {project.live && project.live !== "#" && (
+                  <Link
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden" 
+                  >
+                    Acessar
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -130,7 +140,6 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </motion.div>
             </div>
           </ScrollArea>
-
         </ResponsiveDialogContent>
       </ResponsiveDialog>
     </div>

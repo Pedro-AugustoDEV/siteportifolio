@@ -1,45 +1,37 @@
-import { Link } from "@/types";
+export type NavLink = {
+  title: string;
+  href: string;
+  target?: string;
+};
 
-const links: Link[] = [
+const links: NavLink[] = [
   {
-    title: 'Home',
-    href: '/',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    title: 'Início',
+    href: '/'
   },
   {
-    title: 'About',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    title: 'Sobre',
+    href: '/#about'
   },
   {
     title: 'Skills',
-    href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    href: '/#skills'
   },
   {
-    title: 'Projects',
-    href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    title: 'Projetos',
+    href: '/#projects'
   },
   // {
   //   title: 'Skills',
-  //   href: '/skills',
-  //   thumbnail: '/assets/nav-link-previews/skills.png'
+  //   href: '/skills'
   // },
   // {
   //   title: 'Testimonials',
-  //   href: '/testimonials',
-  //   thumbnail: '/assets/nav-link-previews/testimonials.png'
+  //   href: '/testimonials'
   // },
   {
-    title: 'Blogs',
-    href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/blog.png',
-  },
-  {
-    title: 'Contact',
-    href: '/#contact',
-    thumbnail: '/assets/nav-link-previews/contact.png'
+    title: 'Contato',
+    href: '/#contact'
   }
 ];
 

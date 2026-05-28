@@ -49,10 +49,15 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
   };
   const loadingPercentRef = useRef<{ value: number }>({ value: 0 });
   useEffect(() => {
+    // Timer de segurança: força o destravamento da tela caso alguma animação falhe
+    const safetyFallback = setTimeout(() => {
+      setIsLoading(false);
+    }, LOADING_TIME * 1000 + 500);
+
     loadingTween.current = gsap.to(loadingPercentRef.current, {
       value: 100,
       duration: LOADING_TIME,
-      ease: "slow(0.7,0.7,false)",
+      ease: "power2.inOut",
       onUpdate: () => {
         setLoadingPercent(loadingPercentRef.current.value);
       },
@@ -60,6 +65,11 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
         setIsLoading(false);
       },
     });
+
+    return () => {
+      loadingTween.current?.kill();
+      clearTimeout(safetyFallback);
+    };
   }, []);
 
   return (

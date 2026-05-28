@@ -58,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={[inter.variable, archivoBlack.variable, "font-display"].join(" ")} suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning className={[inter.variable, archivoBlack.variable, "font-display"].join(" ")}>
       <head>
         <Script
           defer
@@ -66,7 +66,7 @@ export default function RootLayout({
           data-website-id={process.env.UMAMI_SITE_ID}
         ></Script>
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Providers>
           <Header />
           {children}
