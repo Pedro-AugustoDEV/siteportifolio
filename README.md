@@ -75,12 +75,5 @@ Toda a minha configuração pessoal de dados (projetos, redes sociais, links e t
 * `src/data/config.ts`: Informações gerais, SEO e links de redes sociais.
 * `src/data/projects.tsx`: Dados e imagens dos projetos no portfólio.
 * `src/data/constants.ts`: Lista de habilidades integradas com o teclado 3D e experiências.
-
----
-
-## 🙏 Créditos
-
-Este projeto foi construído e customizado a partir do excelente template open-source criado por [Naresh-Khatri](https://github.com/Naresh-Khatri/3d-portfolio). 
-
 ---
 *Feito com ☕ e código por [Pedro  Augusto](https://github.com/[Pedro-AugustoDEV])*
